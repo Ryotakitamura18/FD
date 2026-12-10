@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
+import MockAuthProvider from "@/providers/MockAuthProvider"
 
 export const metadata: Metadata = {
   title: "Next Salon",
@@ -15,10 +16,12 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body>
-        <Header />
-        <main className="mx-auto max-w-7xl px-8 py-4">
-          {children}
-        </main>
+        <MockAuthProvider>
+          <Header />
+          <main className="mx-auto max-w-7xl px-8 py-4">
+            {children}
+          </main>
+        </MockAuthProvider>
       </body>
     </html>
   );
